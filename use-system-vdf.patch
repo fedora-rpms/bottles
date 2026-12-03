@@ -1,0 +1,108 @@
+--- a/bottles/backend/managers/steam.py
++++ b/bottles/backend/managers/steam.py
+@@ -29,14 +29,15 @@
+ from struct import error as StructError
+ from typing import Dict, Optional
+ 
++import vdf
++from vdf import VDFDict
++
+ from bottles.backend.globals import Paths
+ from bottles.backend.logger import Logger
+ from bottles.backend.models.config import BottleConfig
+ from bottles.backend.models.result import Result
+ from bottles.backend.models.samples import Samples
+-from bottles.backend.models.vdict import VDFDict
+ from bottles.backend.state import SignalManager, Signals
+-from bottles.backend.utils import vdf
+ from bottles.backend.utils.manager import ManagerUtils
+ from bottles.backend.utils.steam import SteamUtils
+ from bottles.backend.wine.winecommand import WineCommand
+--- a/bottles/backend/utils/steam.py
++++ b/bottles/backend/utils/steam.py
+@@ -24,10 +24,11 @@
+ import sys
+ from typing import Optional, TextIO
+ 
++import vdf
++from vdf import VDFDict
++
+ from bottles.backend.globals import Paths
+ from bottles.backend.logger import Logger
+-from bottles.backend.models.vdict import VDFDict
+-from bottles.backend.utils import vdf
+ 
+ logging = Logger()
+ 
+--- a/bottles/backend/umu/executor.py
++++ b/bottles/backend/umu/executor.py
+@@ -13,13 +13,14 @@
+ from pathlib import Path
+ from uuid import UUID
+ 
++import vdf
++
+ from bottles.backend.globals import Paths
+ from bottles.backend.managers.sandbox import SandboxManager
+ from bottles.backend.umu.models import UmuGame
+ from bottles.backend.umu.processes import prefix_has_process
+ from bottles.backend.umu.proton import UmuProtonCatalog
+ from bottles.backend.umu.provider import UmuInstallation
+-from bottles.backend.utils import vdf
+ from bottles.backend.wine.adaptive import (
+     PROFILE_ENV,
+     TRACE_ENV,
+--- a/bottles/backend/models/meson.build
++++ b/bottles/backend/models/meson.build
+@@ -5,7 +5,6 @@
+   '__init__.py',
+   'result.py',
+   'samples.py',
+-  'vdict.py',
+   'config.py',
+   'enum.py',
+   'registry_rule.py',
+--- a/bottles/backend/utils/meson.build
++++ b/bottles/backend/utils/meson.build
+@@ -16,7 +16,6 @@
+   'lnk.py',
+   'decorators.py',
+   'snake.py',
+-  'vdf.py',
+   'imagemagick.py',
+   'proc.py',
+   'yaml.py',
+--- a/bottles/tests/backend/manager/test_steam.py
++++ b/bottles/tests/backend/manager/test_steam.py
+@@ -4,12 +4,12 @@
+ from uuid import UUID
+ 
+ import pytest
++import vdf
+ 
+ from bottles.backend.globals import Paths
+ from bottles.backend.managers import steam as steam_module
+ from bottles.backend.managers.steam import SteamManager
+ from bottles.backend.models.config import BottleConfig
+-from bottles.backend.utils import vdf
+ from bottles.backend.utils.steam import SteamUtils
+ 
+ 
+--- a/bottles/tests/backend/umu/test_executor.py
++++ b/bottles/tests/backend/umu/test_executor.py
+@@ -4,6 +4,7 @@
+ from uuid import uuid4
+ 
+ import pytest
++import vdf
+ 
+ from bottles.backend.umu import (
+     ReservedEnvironmentError,
+@@ -16,7 +17,6 @@
+     UmuWinetricksError,
+ )
+ from bottles.backend.umu import executor as executor_module
+-from bottles.backend.utils import vdf
+ from bottles.backend.managers import sandbox as sandbox_module
+ 
+ 

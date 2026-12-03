@@ -1,0 +1,54 @@
+--- a/bottles/frontend/views/bottle_preferences.py
++++ b/bottles/frontend/views/bottle_preferences.py
+@@ -60,8 +60,14 @@
+ from bottles.frontend.windows.mangohud import MangoHudDialog
+ from bottles.frontend.windows.protonalert import ProtonAlertDialog
+ from bottles.frontend.windows.sandbox import SandboxDialog
+-from bottles.frontend.windows.vkbasalt import VkBasaltDialog
+ from bottles.frontend.windows.vmtouch import VmtouchDialog
++
++try:
++    from bottles.frontend.windows.vkbasalt import VkBasaltDialog
++except ModuleNotFoundError as error:
++    if error.name not in ("vkbasalt", "vkbasalt.lib"):
++        raise
++    VkBasaltDialog = None
+ 
+ logging = Logger()
+ 
+@@ -233,6 +239,10 @@
+             self.__add_unavailable_indicator(
+                 self.row_vkbasalt, _vkbasalt_command if is_flatpak else None
+             )
++        elif VkBasaltDialog is None:
++            self.btn_manage_vkbasalt.set_tooltip_text(
++                _("Configure vkBasalt by installing vkbasalt-cli.")
++            )
+ 
+         if not lsfg_vk_available:
+             _lsfg_vk_command = self._install_commands.get("lsfg_vk")
+@@ -299,9 +309,10 @@
+         self.btn_manage_gamescope.connect(
+             "clicked", self.__show_feature_dialog, GamescopeDialog
+         )
+-        self.btn_manage_vkbasalt.connect(
+-            "clicked", self.__show_feature_dialog, VkBasaltDialog
+-        )
++        if VkBasaltDialog is not None:
++            self.btn_manage_vkbasalt.connect(
++                "clicked", self.__show_feature_dialog, VkBasaltDialog
++            )
+         self.btn_manage_lsfg_vk.connect(
+             "clicked", self.__show_feature_dialog, LsfgVkDialog
+         )
+@@ -363,7 +374,9 @@
+         self.switch_gamescope.set_sensitive(gamescope_available)
+         self.btn_manage_gamescope.set_sensitive(gamescope_available)
+         self.switch_vkbasalt.set_sensitive(vkbasalt_available)
+-        self.btn_manage_vkbasalt.set_sensitive(vkbasalt_available)
++        self.btn_manage_vkbasalt.set_sensitive(
++            vkbasalt_available and VkBasaltDialog is not None
++        )
+         _lsfg_vk_supported = lsfg_vk_available and config.Arch != Arch.WIN32
+         self.switch_lsfg_vk.set_sensitive(_lsfg_vk_supported)
+         self.btn_manage_lsfg_vk.set_sensitive(_lsfg_vk_supported)

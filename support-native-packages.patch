@@ -1,0 +1,129 @@
+--- a/bottles/frontend/meson.build
++++ b/bottles/frontend/meson.build
+@@ -23,12 +23,6 @@
+     configuration: conf
+ )
+ 
+-fs = import('fs')
+-
+-if not fs.is_file('/' + '.flatpak-info')
+-  error('file does not exist')
+-endif
+-
+ bottles_sources = [
+   '__init__.py',
+   'main.py',
+--- a/bottles/frontend/windows/window.py
++++ b/bottles/frontend/windows/window.py
+@@ -148,35 +148,6 @@
+             manager = Adw.StyleManager.get_default()
+             manager.set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+ 
+-        # Be VERY explicit that non-sandboxed environments are unsupported
+-        if not os.environ.get("CPAK_CONTAINER_ID") and not Xdp.Portal.running_under_sandbox():
+-
+-            def response(dialog, response, *args):
+-                if response == "close":
+-                    quit(1)
+-
+-            body = _(
+-                "Bottles is only supported within a sandboxed environment. Official sources of Bottles are available at"
+-            )
+-            download_url = "usebottles.com/download"
+-
+-            error_dialog = Adw.AlertDialog.new(
+-                _("Unsupported Environment"),
+-                f"{body} <a href='https://{download_url}' title='https://{download_url}'>{download_url}.</a>",
+-            )
+-
+-            error_dialog.add_response("close", _("Close"))
+-            error_dialog.set_body_use_markup(True)
+-            error_dialog.connect("response", response)
+-            error_dialog.present(self)
+-            logging.error(
+-                _(
+-                    "Bottles is only supported within a sandboxed format. Official sources of Bottles are available at:"
+-                )
+-            )
+-            logging.error("https://usebottles.com/download/")
+-            return
+-
+         # Loading view
+         self.page_loading = LoadingView()
+ 
+--- a/bottles/frontend/views/new_bottle_dialog.py
++++ b/bottles/frontend/views/new_bottle_dialog.py
+@@ -20,10 +20,9 @@
+ from threading import Event
+ from typing import Any, Optional
+ 
+-from gi.repository import Adw, Gio, GLib, GObject, Gtk, Pango, Xdp
++from gi.repository import Adw, Gio, GLib, GObject, Gtk, Pango
+ from pathvalidate import sanitize_filename
+ 
+-from bottles.backend.globals import is_cpak
+ from bottles.backend.models.config import BottleConfig
+ from bottles.backend.models.result import Result
+ from bottles.backend.state import Task, TaskManager
+@@ -93,9 +92,7 @@
+         )
+         # common variables and references
+         self.window = GtkUtils.get_parent_window()
+-        if not self.window or (
+-            not is_cpak() and not Xdp.Portal.running_under_sandbox()
+-        ):
++        if not self.window:
+             return
+ 
+         self.app = self.window.get_application()
+--- a/bottles/frontend/views/list.py
++++ b/bottles/frontend/views/list.py
+@@ -19,9 +19,8 @@
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+-from gi.repository import Adw, GLib, Gtk, Xdp
+-
+-from bottles.backend.globals import is_cpak
++from gi.repository import Adw, GLib, Gtk
++
+ from bottles.backend.models.config import BottleConfig
+ from bottles.backend.models.result import Result
+ from bottles.backend.state import EventManager, Events, SignalManager, Signals
+@@ -135,9 +134,6 @@
+ 
+     def run_executable(self, *_args):
+         """Display file dialog for executable"""
+-        if not is_cpak() and not Xdp.Portal.running_under_sandbox():
+-            return
+-
+         def set_path(_dialog, response):
+             if response != Gtk.ResponseType.ACCEPT:
+                 return
+--- a/bottles/frontend/views/bottle_preferences.py
++++ b/bottles/frontend/views/bottle_preferences.py
+@@ -20,13 +20,12 @@
+ import re
+ from gettext import gettext as _
+ 
+-from gi.repository import Adw, Gdk, Gtk, Xdp
++from gi.repository import Adw, Gdk, Gtk
+ 
+ from bottles.backend.globals import (
+     gamemode_available,
+     gamescope_available,
+     hdr_wsi_available,
+-    is_cpak,
+     lsfg_vk_available,
+     mangohud_available,
+     obs_vkc_available,
+@@ -197,9 +196,6 @@
+                 )
+             )
+ 
+-        if not is_cpak() and not Xdp.Portal.running_under_sandbox():
+-            return
+-
+         _not_available = _("This feature is unavailable on your system.")
+         _flatpak_not_available = _("{} To add this feature, please run").format(
+             _not_available

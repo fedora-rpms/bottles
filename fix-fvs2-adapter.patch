@@ -1,0 +1,21 @@
+--- a/bottles/fvs/repo.py
++++ b/bottles/fvs/repo.py
+@@ -16,6 +16,7 @@
+ #
+ 
+ import os
++import logging
+ import time
+ import subprocess
+ import json
+@@ -309,6 +310,10 @@
+                     )
+                     raise CancelledError
+             
++            # fvs2 0.11 reports a clean working tree with a successful exit.
++            if process.returncode == 0 and "nothing to commit" in output_text(stdout).lower():
++                raise FVSNothingToCommit()
++
+             if process.returncode != 0:
+                 full_stdout = output_text(stdout).lower()
+                 full_stderr = output_text(stderr).lower()
