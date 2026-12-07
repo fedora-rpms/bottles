@@ -106,8 +106,8 @@
  import re
  from gettext import gettext as _
  
--from gi.repository import Adw, Gdk, Gtk, Xdp
-+from gi.repository import Adw, Gdk, Gtk
+-from gi.repository import Adw, Gdk, Gio, GObject, Gtk, Xdp
++from gi.repository import Adw, Gdk, Gio, GObject, Gtk
  
  from bottles.backend.globals import (
      gamemode_available,

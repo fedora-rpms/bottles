@@ -2,7 +2,7 @@
 
 Name:           bottles
 Epoch:          2
-Version:        67.7
+Version:        67.11
 Release:        1%{?dist}
 Summary:        Easily manage Wine prefixes using environments
 
@@ -135,6 +135,10 @@ PYTHONPATH=%{buildroot}%{_datadir}/bottles %{__python3} -m pytest -q bottles/tes
 %{_datadir}/icons/hicolor/symbolic/apps/%{appid}-symbolic.svg
 
 %changelog
+* Mon Dec 07 2026 Bottles COPR maintainers - 2:67.11-1
+- Update to Bottles 67.11
+- Refresh the native-package patch for the updated gaming settings view
+
 * Thu Dec 03 2026 Bottles COPR maintainers - 2:67.7-1
 - Update to Bottles 67.7 and refresh the native build patch
 - Fetch and verify the release archive during make_srpm

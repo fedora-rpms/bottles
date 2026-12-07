@@ -1,6 +1,6 @@
 # Bottles for Fedora COPR
 
-Bottles 67.7 for Fedora 44, 45 and Rawhide. The binary build uses Fedora's
+Bottles 67.11 for Fedora 44, 45 and Rawhide. The binary build uses Fedora's
 RPM dependencies and `fvs2 >= 0.11.0` from the same COPR project.
 
 | COPR SCM setting | Value |
