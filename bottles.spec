@@ -3,7 +3,7 @@
 Name:           bottles
 Epoch:          2
 Version:        67.11
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Easily manage Wine prefixes using environments
 
 License:        GPL-3.0-only AND ODbL-1.0 AND DbCL-1.0 AND LGPL-2.1-or-later
@@ -107,6 +107,10 @@ rm bottles/backend/utils/vdf.py bottles/backend/models/vdict.py
 
 %install
 %meson_install
+desktop-file-install --dir=%{buildroot}%{_datadir}/applications \
+    --remove-category=Game --remove-category=Graphics \
+    --remove-category=3DGraphics --remove-category=Emulator \
+    %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %find_lang %{appid}
 
 %check
@@ -135,6 +139,9 @@ PYTHONPATH=%{buildroot}%{_datadir}/bottles %{__python3} -m pytest -q bottles/tes
 %{_datadir}/icons/hicolor/symbolic/apps/%{appid}-symbolic.svg
 
 %changelog
+* Tue Dec 08 2026 Bottles COPR maintainers - 2:67.11-2
+- Keep a single main category in the Bottles desktop entry
+
 * Mon Dec 07 2026 Bottles COPR maintainers - 2:67.11-1
 - Update to Bottles 67.11
 - Refresh the native-package patch for the updated gaming settings view
