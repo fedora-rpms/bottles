@@ -1,14 +1,6 @@
 --- a/bottles/fvs/repo.py
 +++ b/bottles/fvs/repo.py
-@@ -16,6 +16,7 @@
- #
- 
- import os
-+import logging
- import time
- import subprocess
- import json
-@@ -309,6 +310,10 @@
+@@ -312,6 +312,10 @@
                      )
                      raise CancelledError
              

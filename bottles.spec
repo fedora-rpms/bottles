@@ -2,8 +2,8 @@
 
 Name:           bottles
 Epoch:          2
-Version:        67.11
-Release:        2%{?dist}
+Version:        67.12
+Release:        1%{?dist}
 Summary:        Easily manage Wine prefixes using environments
 
 License:        GPL-3.0-only AND ODbL-1.0 AND DbCL-1.0 AND LGPL-2.1-or-later
@@ -139,6 +139,10 @@ PYTHONPATH=%{buildroot}%{_datadir}/bottles %{__python3} -m pytest -q bottles/tes
 %{_datadir}/icons/hicolor/symbolic/apps/%{appid}-symbolic.svg
 
 %changelog
+* Sun Dec 20 2026 Bottles COPR maintainers - 2:67.12-1
+- Update to Bottles 67.12
+- Drop the upstreamed logging fix and keep FVS2 no-op commit handling
+
 * Tue Dec 08 2026 Bottles COPR maintainers - 2:67.11-2
 - Keep a single main category in the Bottles desktop entry
 
