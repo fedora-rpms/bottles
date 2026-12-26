@@ -2,7 +2,7 @@
 
 Name:           bottles
 Epoch:          2
-Version:        67.12
+Version:        67.13
 Release:        1%{?dist}
 Summary:        Easily manage Wine prefixes using environments
 
@@ -139,6 +139,10 @@ PYTHONPATH=%{buildroot}%{_datadir}/bottles %{__python3} -m pytest -q bottles/tes
 %{_datadir}/icons/hicolor/symbolic/apps/%{appid}-symbolic.svg
 
 %changelog
+* Sat Dec 26 2026 Bottles COPR maintainers - 2:67.13-1
+- Update to Bottles 67.13
+- Refresh the system VDF patch for the updated Steam tests
+
 * Sun Dec 20 2026 Bottles COPR maintainers - 2:67.12-1
 - Update to Bottles 67.12
 - Drop the upstreamed logging fix and keep FVS2 no-op commit handling

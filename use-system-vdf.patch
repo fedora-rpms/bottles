@@ -74,7 +74,7 @@
    'yaml.py',
 --- a/bottles/tests/backend/manager/test_steam.py
 +++ b/bottles/tests/backend/manager/test_steam.py
-@@ -4,12 +4,12 @@
+@@ -4,13 +4,13 @@
  from uuid import UUID
  
  import pytest
@@ -82,11 +82,12 @@
  
  from bottles.backend.globals import Paths
  from bottles.backend.managers import steam as steam_module
+ from bottles.backend.managers.runtime import RuntimeManager
  from bottles.backend.managers.steam import SteamManager
  from bottles.backend.models.config import BottleConfig
 -from bottles.backend.utils import vdf
  from bottles.backend.utils.steam import SteamUtils
- 
+ from bottles.backend.wine.winecommand import WineCommand
  
 --- a/bottles/tests/backend/umu/test_executor.py
 +++ b/bottles/tests/backend/umu/test_executor.py
